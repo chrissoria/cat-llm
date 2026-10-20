@@ -28,8 +28,8 @@ classifiers = [
   "Programming Language :: Python :: Implementation :: CPython",
 ]
 dependencies = [
-  "cat-stack>=2.5.1",
-  "cat-survey>=0.3.0",
+  "cat-stack>=2.7.0",
+  "cat-survey>=0.4.0",
   "cat-vader>=1.14.0",
   "cat-ademic>=0.3.0",
   "cat-cog>=0.2.1",

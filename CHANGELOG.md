@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.5.0] - 2026-10-20
+
+### Changed
+- **`classify_survey()` sends cat-llm 0.0.97's survey prompt by default**, via
+  cat-survey 0.4.0 and cat-stack 2.7.0 (`prompt_style="catllm_0.0.97"`):
+  `A respondent was asked: {question}.`, `Categorize this survey response`,
+  and 0.0.97's JSON instruction, without its stray indentation. Pass
+  `prompt_style="current"` for the previous wording. `classify()` and the
+  other domain functions are unchanged.
+- Dependency floors raised to `cat-stack>=2.7.0` and `cat-survey>=0.4.0`.
+
 ### Documentation
 - **Guidance for AI assistants and coding agents.** A README section, an
   expanded `llms.txt` and the `catllm` module docstring now tell agents
