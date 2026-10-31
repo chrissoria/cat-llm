@@ -165,7 +165,7 @@ def create_classification_heatmap(result_df, categories, classify_mode="Single M
     fig_width = max(8, len(categories) * 0.8)
     fig, ax = plt.subplots(figsize=(fig_width, fig_height))
 
-    cmap = ListedColormap(["#1a1a1a", "#E8A33C"])
+    cmap = ListedColormap(["#1a1a1a", "#FDB515"])
     ax.imshow(matrix, aspect="auto", cmap=cmap, vmin=0, vmax=1)
 
     ax.set_xticks(range(len(categories)))
@@ -183,7 +183,7 @@ def create_classification_heatmap(result_df, categories, classify_mode="Single M
 
     legend_elements = [
         Patch(facecolor="#1a1a1a", edgecolor="white", label="Not Present"),
-        Patch(facecolor="#E8A33C", edgecolor="white", label="Present"),
+        Patch(facecolor="#FDB515", edgecolor="white", label="Present"),
     ]
     ax.legend(handles=legend_elements, loc="upper right", bbox_to_anchor=(1.15, 1))
 

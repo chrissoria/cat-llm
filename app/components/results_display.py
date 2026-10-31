@@ -39,7 +39,7 @@ def render_classify_results(results):
             models_list=results.get("models_list", []),
         )
         st.pyplot(fig)
-        st.caption("Orange = category present, Black = not present. Each row is one response.")
+        st.caption("Gold = category present, Black = not present. Each row is one response.")
 
     # Results dataframe
     display_df = results["df"].copy()

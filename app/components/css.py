@@ -1,7 +1,7 @@
 """
 CatLLM brand CSS theme — mirrors the catllm.com site palette.
 
-Dark mode with teal (primary) and orange (secondary) accents. Type pairs
+Dark mode with teal (primary) and gold (secondary) accents. Type pairs
 IBM Plex Sans (display), DM Sans (body), and DM Mono (codes & metadata).
 """
 
@@ -26,9 +26,9 @@ CSS = """
   --teal-dim:    #00A89A;
   --teal-glow:   rgba(0, 220, 195, 0.12);
   --teal-glow2:  rgba(0, 220, 195, 0.04);
-  --orange:      #FF8C3C;
-  --orange-dim:  #D87024;
-  --orange-glow: rgba(255, 140, 60, 0.12);
+  --gold:        #FDB515;
+  --gold-dim:    #C09748;
+  --gold-glow:   rgba(253, 181, 21, 0.12);
   --text:        #E8EDF5;
   --text-2:      #8A95A8;
   --text-3:      #4E5A6D;
@@ -79,7 +79,7 @@ code, kbd, pre, .mono, .clm-mono,
 }
 
 /* ===================================================================
-   Page background — deep ink with subtle teal/orange auras.
+   Page background — deep ink with subtle teal/gold auras.
    =================================================================== */
 html, body,
 [data-testid="stAppViewContainer"],
@@ -88,7 +88,7 @@ html, body,
     background-color: var(--bg) !important;
     background-image:
         radial-gradient(ellipse at top left,    rgba(0, 220, 195, 0.06) 0%, transparent 55%),
-        radial-gradient(ellipse at bottom right, rgba(255, 140, 60, 0.05) 0%, transparent 55%) !important;
+        radial-gradient(ellipse at bottom right, rgba(253, 181, 21, 0.05) 0%, transparent 55%) !important;
     background-attachment: fixed, fixed !important;
     color: var(--text) !important;
 }
@@ -415,8 +415,8 @@ ul[role="listbox"] {
     color: var(--text-2) !important;
 }
 .stWarning {
-    background: rgba(255, 140, 60, 0.06) !important;
-    border: 1px solid var(--orange-dim) !important;
+    background: rgba(253, 181, 21, 0.06) !important;
+    border: 1px solid var(--gold-dim) !important;
     border-radius: 8px !important;
     color: var(--text) !important;
 }

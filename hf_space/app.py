@@ -713,7 +713,7 @@ consistent and reproducible results."""
             img2 = Image(img_temp2.name, width=450, height=300)
             story.append(img2)
             story.append(Spacer(1, 10))
-            story.append(Paragraph("Orange = category present, Black = not present. Each row represents one response.", normal_style))
+            story.append(Paragraph("Gold = category present, Black = not present. Each row represents one response.", normal_style))
         except Exception as e:
             story.append(Paragraph(f"Could not generate classification matrix: {str(e)}", normal_style))
 
@@ -947,9 +947,9 @@ def create_classification_heatmap(result_df, categories, classify_mode="Single M
     fig_width = max(8, len(categories) * 0.8)
     fig, ax = plt.subplots(figsize=(fig_width, fig_height))
 
-    # Create custom colormap: black (0) and orange (1) - CatLLM theme
+    # Create custom colormap: black (0) and gold (1) - CatLLM theme
     from matplotlib.colors import ListedColormap
-    cmap = ListedColormap(['#1a1a1a', '#E8A33C'])
+    cmap = ListedColormap(['#1a1a1a', '#FDB515'])
 
     # Plot heatmap
     im = ax.imshow(matrix, aspect='auto', cmap=cmap, vmin=0, vmax=1)
@@ -972,7 +972,7 @@ def create_classification_heatmap(result_df, categories, classify_mode="Single M
     from matplotlib.patches import Patch
     legend_elements = [
         Patch(facecolor='#1a1a1a', edgecolor='white', label='Not Present'),
-        Patch(facecolor='#E8A33C', edgecolor='white', label='Present')
+        Patch(facecolor='#FDB515', edgecolor='white', label='Present')
     ]
     ax.legend(handles=legend_elements, loc='upper right', bbox_to_anchor=(1.15, 1))
 

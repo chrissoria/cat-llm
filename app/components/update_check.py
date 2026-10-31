@@ -76,8 +76,8 @@ def render_update_banner() -> None:
     st.markdown(
         f"""
         <div style="
-            background: rgba(255,140,60,0.08);
-            border: 1px solid #D87024;
+            background: rgba(253,181,21,0.08);
+            border: 1px solid #C09748;
             border-radius: 8px;
             padding: 0.6rem 0.9rem;
             margin-bottom: 1rem;
