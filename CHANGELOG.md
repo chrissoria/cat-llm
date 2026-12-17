@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.6.1] - 2026-12-16
+
+### Changed
+- **Nothing large is downloaded by default** (via cat-stack 2.9.1). With an Ollama
+  model or `two_step_classify=True`, `classify()` used to install about 1.5 GB of
+  packages and a 1 GB model without asking. That now needs `json_formatter=True`.
+
 ## [3.6.0] - 2026-12-16
 
 ### Changed
