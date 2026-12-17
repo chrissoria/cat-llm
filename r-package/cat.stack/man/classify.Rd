@@ -222,27 +222,17 @@ polls when \code{batch_mode = TRUE}. Default \code{30.0}.}
 \item{batch_timeout}{Numeric. Maximum seconds to wait for a batch
 job to complete. Default \code{86400.0} (24 hours).}
 
-\item{json_formatter}{\code{TRUE}, \code{FALSE}, or \code{NULL}. Three-state control
-for the local JSON-repair fallback model that fixes malformed LLM
-output before marking rows as failed. Runs only when
-\code{extract_json()} produces invalid output. The model (~1 GB) is
-downloaded from HuggingFace Hub on first use; requires
-\code{cat-stack[formatter]}.
+\item{json_formatter}{\code{TRUE}, \code{FALSE}, or \code{NULL}. Controls a local model
+that repairs malformed LLM output before a row is marked as failed. It
+needs about 1.5 GB of Python packages and a 1 GB model.
 \itemize{
-\item \code{TRUE} — eagerly load and use the formatter (implicit
-consent for the ~1.5 GB dependency install if needed).
-\item \code{FALSE} — disabled; malformed rows stay as failures.
-\item \code{NULL} (default) — auto-prompt on the first malformed
-row. If dependencies are installed, asks
-"Use the formatter for this run? (Y/n)"; if not, asks
-"Download deps (~1.5 GB) and use the formatter? (Y/n)".
-Non-TTY contexts (CI, batch scripts) decline silently and
-print a one-time suggestion.
-}
-Auto-enabled when \code{two_step_classify = TRUE} or any model uses
-the Ollama provider, if its Python packages are already
-installed. If they are not, it stays off in those cases and a message
-says so; they are installed only with \code{TRUE}.}
+\item \code{TRUE} -- download what is missing, and use it.
+\item \code{FALSE} -- off; rows with malformed output stay as failures.
+\item \code{NULL} (default) -- never downloads anything by itself. After a
+malformed reply, asks whether to use it; non-interactive sessions
+decline. With an Ollama model or \code{two_step_classify = TRUE} it does
+not ask: it is used if already installed, and is off otherwise.
+}}
 
 \item{two_step_classify}{\code{TRUE}, \code{FALSE}, or \code{NULL}. Split
 classification into two LLM calls — (1) natural-language reasoning,

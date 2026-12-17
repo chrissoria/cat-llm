@@ -107,25 +107,21 @@ test_that("schema canaries return their input and warn on a wrong shape", {
   expect_warning(cat.stack::.check_summarize_schema(1), "data.frame")
 })
 
-test_that("the JSON-repair packages are never installed without opting in", {
+test_that("the JSON-repair model is never downloaded without opting in", {
   f <- cat.stack:::.resolve_json_formatter
-  local_mocked_bindings(
-    py_module_available = function(module) FALSE, .package = "reticulate"
-  )
+  local_mocked_bindings(.json_formatter_is_local = function() FALSE)
   expect_message(r <- f(NULL, "ollama"), "json_formatter = TRUE")
   expect_false(r)
-  expect_message(r <- f(NULL, "auto", list(c("m", "ollama", ""))), "not installed")
+  expect_message(r <- f(NULL, "auto", list(c("m", "ollama", ""))), "download")
   expect_false(r)
-  expect_message(r <- f(NULL, "auto", NULL, TRUE), "not installed")
+  expect_message(r <- f(NULL, "auto", NULL, TRUE), "download")
   expect_false(r)
   expect_null(f(NULL, "openai"))
   expect_true(f(TRUE, "ollama"))
   expect_false(f(FALSE, "ollama"))
 })
 
-test_that("the fallback stays automatic when its packages are installed", {
-  local_mocked_bindings(
-    py_module_available = function(module) TRUE, .package = "reticulate"
-  )
+test_that("the fallback stays automatic when it is already installed", {
+  local_mocked_bindings(.json_formatter_is_local = function() TRUE)
   expect_null(cat.stack:::.resolve_json_formatter(NULL, "ollama"))
 })

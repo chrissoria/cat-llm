@@ -139,22 +139,28 @@
 }
 
 
-# The Python engine turns its JSON-repair fallback on for Ollama models and for
-# two-step classification, and then installs about 1.5 GB of Python packages
-# without asking. From R, that needs json_formatter = TRUE: when the packages
-# are missing, the automatic setting becomes FALSE, with a message.
+# The JSON-repair fallback needs about 1.5 GB of Python packages and a 1 GB
+# model. cat-stack before 2.9.1 fetched both without asking for Ollama models and
+# two-step classification. From R they are fetched only with
+# json_formatter = TRUE, whatever the installed cat-stack version.
 .resolve_json_formatter <- function(json_formatter, model_source = NULL,
                                     models = NULL, two_step = NULL) {
   if (!is.null(json_formatter)) return(json_formatter)
   if (!.uses_ollama(model_source, models) && !isTRUE(two_step)) return(NULL)
-  deps <- c("torch", "transformers", "accelerate")
-  installed <- vapply(deps, reticulate::py_module_available, logical(1L))
-  if (all(installed)) return(NULL)
+  if (.json_formatter_is_local()) return(NULL)
   message(
-    "The JSON-repair fallback is off because its Python packages (about 1.5 GB) ",
-    "are not installed. Use json_formatter = TRUE to install and use it."
+    "The JSON-repair fallback is off because it needs a one-time download of ",
+    "about 2.5 GB. Use json_formatter = TRUE to download and use it."
   )
   FALSE
+}
+
+# TRUE if the fallback's Python packages and model are already on this computer.
+.json_formatter_is_local <- function() {
+  tryCatch({
+    formatter <- reticulate::import("cat_stack._formatter")
+    isTRUE(formatter$`_deps_on_disk`()) && isTRUE(formatter$`_is_model_cached`())
+  }, error = function(e) FALSE)
 }
 
 

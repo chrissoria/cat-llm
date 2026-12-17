@@ -34,9 +34,8 @@ Installs the \code{cat-stack} Python package into the Python environment used by
 reticulate. Optionally installs PDF extras.
 }
 \details{
-The version floor is pinned to \verb{cat-stack >= 2.9.0}, the first version that
-reads \code{add_other = NULL} as "use the default" and returns the added "Other"
-column only when asked. Older versions read it as "never add".
+The version floor is pinned to \verb{cat-stack >= 2.9.1}, the first version that
+never downloads the large JSON-repair model unless asked.
 }
 \examples{
 \dontrun{

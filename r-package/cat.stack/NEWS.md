@@ -2,9 +2,10 @@
 
 * First version prepared for CRAN. New title, description and citation, and
   documented return values for every exported function.
-* `classify()` no longer installs the JSON-repair packages (about 1.5 GB) by itself
-  with Ollama models or two-step classification. If they are missing, the
-  fallback is off; `json_formatter = TRUE` installs and uses them.
+* `classify()` never downloads the JSON-repair packages and model (about 2.5 GB) by
+  itself. With Ollama models or two-step classification, the fallback is used if
+  it is already installed and is off otherwise; `json_formatter = TRUE` downloads it.
+* Requires `cat-stack >= 2.9.1`.
 * The Ollama helpers now say clearly when Python or the `cat-stack` Python package
   is missing, like the other functions.
 

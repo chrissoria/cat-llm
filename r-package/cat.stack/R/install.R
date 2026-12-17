@@ -3,9 +3,8 @@
 #' Installs the `cat-stack` Python package into the Python environment used by
 #' reticulate. Optionally installs PDF extras.
 #'
-#' The version floor is pinned to `cat-stack >= 2.9.0`, the first version that
-#' reads `add_other = NULL` as "use the default" and returns the added "Other"
-#' column only when asked. Older versions read it as "never add".
+#' The version floor is pinned to `cat-stack >= 2.9.1`, the first version that
+#' never downloads the large JSON-repair model unless asked.
 #'
 #' @param method Installation method passed to [reticulate::py_install()].
 #'   Default `"auto"`.
@@ -35,7 +34,7 @@ install_cat_stack <- function(method = "auto", conda = "auto", pdf = FALSE,
   # Minimum Python cat-stack version required by the R wrappers. Bump this
   # alongside the R package version when adding new Python passthroughs or
   # when the engine ships fixes the wrappers rely on.
-  pkg <- if (isTRUE(pdf)) "cat-stack[pdf]>=2.9.0" else "cat-stack>=2.9.0"
+  pkg <- if (isTRUE(pdf)) "cat-stack[pdf]>=2.9.1" else "cat-stack>=2.9.1"
   pip_opts <- character(0)
   if (isTRUE(upgrade)) pip_opts <- c(pip_opts, "--upgrade")
   message("Installing Python package: ", pkg)

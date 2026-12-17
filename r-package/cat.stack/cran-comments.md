@@ -21,8 +21,8 @@ and R-oldrel (Windows), and macOS with R-release and R-oldrel.
 * The package is an interface to the 'Python' package 'cat-stack', connected
   through 'reticulate'. Nothing is installed or downloaded when the package is
   installed, loaded, checked or tested. `install_cat_stack()` installs the
-  'Python' package, and only when the user calls it. `classify()` installs
-  further 'Python' packages for an optional repair step only when the user sets
+  'Python' package, and only when the user calls it. `classify()` downloads
+  an optional repair model and its 'Python' packages only when the user sets
   `json_formatter = TRUE` or agrees to a prompt. It downloads a local model only
   with `auto_download = TRUE` or after a prompt.
 * Examples are in `\dontrun{}` because none of them can run on a check machine.

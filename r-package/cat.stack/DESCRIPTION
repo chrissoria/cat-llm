@@ -19,7 +19,7 @@ Encoding: UTF-8
 Language: en-US
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.2
-SystemRequirements: Python (>= 3.9), pip, cat-stack (>= 2.9.0)
+SystemRequirements: Python (>= 3.9), pip, cat-stack (>= 2.9.1)
 Imports:
     reticulate (>= 1.28)
 Suggests:
