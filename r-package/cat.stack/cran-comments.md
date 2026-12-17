@@ -5,16 +5,17 @@ This is a new submission.
 ## Test environments
 
 * local: macOS (aarch64), R 4.2.3, with and without a Python installation
-* win-builder: R-devel (add the result here before submitting)
-
-Version 0.2.2 also passed on R-universe: Linux and Windows with R-devel, R-release
-and R-oldrel (Windows), and macOS with R-release and R-oldrel.
+* win-builder: R-devel (2026-12-16 r91107) and R-release (4.6.2)
+* R-universe: Linux and Windows with R-devel and R-release, Windows with R-oldrel,
+  and macOS with R-release and R-oldrel
 
 ## R CMD check results
 
 0 errors | 0 warnings | 1 note
 
-* New submission.
+* New submission. The words flagged as possibly misspelled in DESCRIPTION are
+  correct: "Soria" is the author's surname, and "codebook" is a standard term in
+  survey research.
 
 ## Notes for the reviewer
 
