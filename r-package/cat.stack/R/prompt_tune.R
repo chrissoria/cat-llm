@@ -47,8 +47,9 @@
 #'   local web page with checkboxes (may not auto-launch from R sessions).
 #' @param optimize Character. Which metric to maximize.
 #'   `"balanced"` (default), `"precision"`, or `"sensitivity"`.
-#' @param add_other Logical or `"prompt"`. Controls auto-addition of an
-#'   "Other" catch-all category. Default `"prompt"`.
+#' @param add_other Whether to add an "Other" category when the list has no
+#'   catch-all. `NULL` (default) uses the Python engine's default; see
+#'   [classify()].
 #' @param thinking_budget Integer. Default `0L`.
 #' @param auto_start_ollama Logical. If `TRUE` (default), automatically
 #'   call [ensure_ollama_running()] when `model_source = "ollama"` or
@@ -106,7 +107,7 @@ prompt_tune <- function(
     input_mode          = NULL,
     ui                  = "terminal",
     optimize            = "balanced",
-    add_other           = "prompt",
+    add_other           = NULL,
     thinking_budget     = 0L,
     auto_start_ollama   = TRUE
 ) {

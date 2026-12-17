@@ -3,12 +3,9 @@
 #' Installs the `cat-stack` Python package into the Python environment used by
 #' reticulate. Optionally installs PDF extras.
 #'
-#' The version floor is pinned to `cat-stack >= 2.0.1` — the stable 2.0 line
-#' centralizes provider parameter handling (current Anthropic models no
-#' longer 400 on `creativity` / `thinking_budget`), grades `thinking_budget`
-#' consistently across providers, and fixes `description=` context routing
-#' in `classify()` / `prompt_tune()`. Older Python installs work for old
-#' models, but silently degrade on the newest Anthropic generation.
+#' The version floor is pinned to `cat-stack >= 2.9.0`, the first version that
+#' reads `add_other = NULL` as "use the default" and returns the added "Other"
+#' column only when asked. Older versions read it as "never add".
 #'
 #' @param method Installation method passed to [reticulate::py_install()].
 #'   Default `"auto"`.
@@ -37,7 +34,7 @@ install_cat_stack <- function(method = "auto", conda = "auto", pdf = FALSE,
   # Minimum Python cat-stack version required by the R wrappers. Bump this
   # alongside the R package version when adding new Python passthroughs or
   # when the engine ships fixes the wrappers rely on.
-  pkg <- if (isTRUE(pdf)) "cat-stack[pdf]>=2.0.1" else "cat-stack>=2.0.1"
+  pkg <- if (isTRUE(pdf)) "cat-stack[pdf]>=2.9.0" else "cat-stack>=2.9.0"
   pip_opts <- character(0)
   if (isTRUE(upgrade)) pip_opts <- c(pip_opts, "--upgrade")
   message("Installing Python package: ", pkg)

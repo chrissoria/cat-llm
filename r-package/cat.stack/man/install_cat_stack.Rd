@@ -34,12 +34,9 @@ Installs the \code{cat-stack} Python package into the Python environment used by
 reticulate. Optionally installs PDF extras.
 }
 \details{
-The version floor is pinned to \verb{cat-stack >= 2.0.1} — the stable 2.0 line
-centralizes provider parameter handling (current Anthropic models no
-longer 400 on \code{creativity} / \code{thinking_budget}), grades \code{thinking_budget}
-consistently across providers, and fixes \verb{description=} context routing
-in \code{classify()} / \code{prompt_tune()}. Older Python installs work for old
-models, but silently degrade on the newest Anthropic generation.
+The version floor is pinned to \verb{cat-stack >= 2.9.0}, the first version that
+reads \code{add_other = NULL} as "use the default" and returns the added "Other"
+column only when asked. Older versions read it as "never add".
 }
 \examples{
 \dontrun{

@@ -9,7 +9,7 @@
     tryCatch(
       .catademic_env$mod <- reticulate::import("catademic"),
       error = function(e) stop(
-        "Python package 'catademic' is not installed.\nRun: pip install catademic\n(",
+        "Python package 'catademic' is not installed.\nRun: pip install cat-ademic\n(",
         conditionMessage(e), ")", call. = FALSE
       )
     )

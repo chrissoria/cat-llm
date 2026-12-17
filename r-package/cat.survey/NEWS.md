@@ -1,3 +1,9 @@
+# cat.survey 0.2.0
+
+* `classify()` follows the Python engine's `add_other` default (`NULL`, was
+  `"prompt"`): the model is offered an "Other" category when the list has no
+  catch-all, and its column is returned only with `add_other = TRUE`.
+
 # cat.survey 0.1.5
 
 * `classify()` now takes `...` and forwards it to the Python engine, so

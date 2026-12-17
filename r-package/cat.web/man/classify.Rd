@@ -46,7 +46,7 @@ classify(
   row_delay = 0,
   pdf_dpi = 150L,
   auto_download = FALSE,
-  add_other = "prompt",
+  add_other = NULL,
   check_verbosity = TRUE,
   prompt_tune = NULL,
   tune_iterations = 1L,
@@ -132,7 +132,10 @@ few-shot examples.}
 
 \item{auto_download}{Logical. Default \code{FALSE}.}
 
-\item{add_other}{Logical or \code{"prompt"}. Default \code{"prompt"}.}
+\item{add_other}{Whether to add an "Other" category when the list has no
+catch-all. \code{NULL} (default) uses the Python engine's default: the model is
+offered "Other", but its column is not returned. \code{TRUE} returns it as the
+last category column, \code{"prompt"} asks, and \code{FALSE} never adds it.}
 
 \item{check_verbosity}{Logical. Default \code{TRUE}.}
 

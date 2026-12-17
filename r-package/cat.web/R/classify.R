@@ -45,7 +45,10 @@
 #' @param row_delay Numeric. Default `0.0`.
 #' @param pdf_dpi Integer. Default `150L`.
 #' @param auto_download Logical. Default `FALSE`.
-#' @param add_other Logical or `"prompt"`. Default `"prompt"`.
+#' @param add_other Whether to add an "Other" category when the list has no
+#'   catch-all. `NULL` (default) uses the Python engine's default: the model is
+#'   offered "Other", but its column is not returned. `TRUE` returns it as the
+#'   last category column, `"prompt"` asks, and `FALSE` never adds it.
 #' @param check_verbosity Logical. Default `TRUE`.
 #' @param prompt_tune Integer or `NULL`. Rows sampled per APO correction round. Default `NULL`.
 #' @param tune_iterations Integer. APO optimization passes. Default `1L`.
@@ -116,7 +119,7 @@ classify <- function(
     row_delay            = 0.0,
     pdf_dpi              = 150L,
     auto_download        = FALSE,
-    add_other            = "prompt",
+    add_other            = NULL,
     check_verbosity      = TRUE,
     prompt_tune          = NULL,
     tune_iterations      = 1L,

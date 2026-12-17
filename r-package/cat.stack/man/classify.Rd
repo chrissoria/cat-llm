@@ -44,7 +44,7 @@ classify(
   row_delay = 0,
   pdf_dpi = 150L,
   auto_download = FALSE,
-  add_other = "prompt",
+  add_other = NULL,
   check_verbosity = TRUE,
   multi_label = TRUE,
   batch_mode = FALSE,
@@ -198,10 +198,10 @@ rate limiting). Default \code{0.0}.}
 
 \item{auto_download}{Logical. Auto-download Ollama models. Default \code{FALSE}.}
 
-\item{add_other}{Logical or \code{"prompt"}. Controls auto-addition of an
-"Other" catch-all category. \code{"prompt"} (default) asks interactively --
-in non-interactive sessions this silently defaults to "no". \code{TRUE}
-silently adds "Other". \code{FALSE} never adds it.}
+\item{add_other}{Whether to add an "Other" category when the list has no
+catch-all. \code{NULL} (default) uses the Python engine's default: the model is
+offered "Other", but its column is not returned. \code{TRUE} returns it as the
+last category column, \code{"prompt"} asks, and \code{FALSE} never adds it.}
 
 \item{check_verbosity}{Logical. Check whether each category has a
 description and examples (1 API call). Default \code{TRUE}.}

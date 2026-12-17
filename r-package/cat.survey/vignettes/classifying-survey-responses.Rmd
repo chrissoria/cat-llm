@@ -73,8 +73,7 @@ and to be closer to family"). The default classifier is multi-label —
 `results` will have one 0/1 column per category, and a row can have
 multiple 1s.
 
-To force single-label, set `add_other = FALSE` and shrink the category
-list. To make multi-label explicit in your analysis, use the binary
+To force single-label, set `multi_label = FALSE`. To make multi-label explicit in your analysis, use the binary
 columns directly:
 
 ```{r multi-label}
@@ -125,8 +124,9 @@ deeper walkthrough of category discovery.
    classifies several percentage points more accurately than just
    `"Family"`. This is the single biggest accuracy lever.
 3. **Include an "Other" category.** Prevents the model from forcing
-   ambiguous responses into ill-fitting boxes. `cat.survey` will prompt
-   to add one if you forget (`add_other = "prompt"` is the default).
+   ambiguous responses into ill-fitting boxes. If your list
+   has none, the model is offered one, without a column for it in the output;
+   `add_other = TRUE` returns the column.
 4. **Validate on a hand-coded subsample.** For published research,
    never trust classifications without spot-checking against human
    coding on at least 50–100 responses.

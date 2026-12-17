@@ -135,22 +135,20 @@
 
 #' Validate and normalise the `add_other` argument
 #'
-#' Python's default for `add_other` is `"prompt"`, which calls `input()`.
-#' In non-interactive sessions, Python's `input()` raises `EOFError`, which
-#' the Python code catches and treats as "no". The R default matches Python's
-#' default (`"prompt"`). This helper validates the user's input.
+#' The default lives in the Python engine: `NULL` is passed on as `None`, which
+#' cat-stack >= 2.9.0 reads as "use the default". Older engines read it as
+#' "never add".
 #'
-#' @param add_other `FALSE`, `TRUE`, or `"prompt"`.
+#' @param add_other `NULL`, `"auto"`, `TRUE`, `FALSE`, or `"prompt"`.
 #' @return The validated value (unchanged if already valid).
 #' @keywords internal
 #' @export
 .validate_add_other <- function(add_other) {
-  valid <- c(FALSE, TRUE, "prompt")
-  if (!identical(add_other, FALSE) &&
-      !identical(add_other, TRUE) &&
-      !identical(add_other, "prompt")) {
+  ok <- is.null(add_other) || isTRUE(add_other) || isFALSE(add_other) ||
+    identical(add_other, "auto") || identical(add_other, "prompt")
+  if (!ok) {
     stop(
-      "'add_other' must be FALSE, TRUE, or \"prompt\".",
+      "'add_other' must be NULL, \"auto\", TRUE, FALSE, or \"prompt\".",
       call. = FALSE
     )
   }

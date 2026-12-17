@@ -9,7 +9,7 @@
     tryCatch(
       .catvader_env$mod <- reticulate::import("catvader"),
       error = function(e) stop(
-        "Python package 'catvader' is not installed.\nRun: pip install catvader\n(",
+        "Python package 'catvader' is not installed.\nRun: pip install cat-vader\n(",
         conditionMessage(e), ")", call. = FALSE
       )
     )

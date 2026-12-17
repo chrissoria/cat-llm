@@ -10,8 +10,10 @@
 #' @param survey_question Character. The survey question text. Default `""`.
 #' @param description Character. Additional context for the classification task.
 #'   Default `""`.
-#' @param add_other Logical or `"prompt"`. Controls addition of an "Other"
-#'   category. Default `"prompt"`.
+#' @param add_other Whether to add an "Other" category when the list has no
+#'   catch-all. `NULL` (default) uses the Python engine's default: the model is
+#'   offered "Other", but its column is not returned. `TRUE` returns it as the
+#'   last category column, `"prompt"` asks, and `FALSE` never adds it.
 #' @param check_verbosity Logical. Check category descriptions. Default `TRUE`.
 #' @param api_key API key for the model provider (single-model mode).
 #' @param user_model Character. Model name. Default `"gpt-4o"`.
@@ -87,7 +89,7 @@ classify <- function(
     categories,
     survey_question      = "",
     description          = "",
-    add_other            = "prompt",
+    add_other            = NULL,
     check_verbosity      = TRUE,
     api_key              = NULL,
     user_model           = "gpt-4o",

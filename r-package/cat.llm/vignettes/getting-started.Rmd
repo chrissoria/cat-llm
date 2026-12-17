@@ -185,7 +185,7 @@ results <- classify(
 )
 ```
 
-**Include an "Other" category** — a catch-all like `"Other: The response does not fit any of the above categories."` prevents the model from forcing ambiguous responses into ill-fitting categories. By default, R wrappers will prompt to add one if your category list lacks one (`add_other = "prompt"`).
+**Include an "Other" category** — a catch-all like `"Other: The response does not fit any of the above categories."` prevents the model from forcing ambiguous responses into ill-fitting categories. If your list lacks one, the model is offered one by default, without a column for it in the output; set `add_other = TRUE` to get the column.
 
 **Few-shot examples** (`example1`–`example6`) — providing 2-4 labeled examples can help, especially for weaker models. Effects are modest (+0–1 pp on average) and model-dependent.
 

@@ -23,7 +23,7 @@ prompt_tune(
   input_mode = NULL,
   ui = "terminal",
   optimize = "balanced",
-  add_other = "prompt",
+  add_other = NULL,
   thinking_budget = 0L,
   auto_start_ollama = TRUE
 )
@@ -77,8 +77,9 @@ local web page with checkboxes (may not auto-launch from R sessions).}
 \item{optimize}{Character. Which metric to maximize.
 \code{"balanced"} (default), \code{"precision"}, or \code{"sensitivity"}.}
 
-\item{add_other}{Logical or \code{"prompt"}. Controls auto-addition of an
-"Other" catch-all category. Default \code{"prompt"}.}
+\item{add_other}{Whether to add an "Other" category when the list has no
+catch-all. \code{NULL} (default) uses the Python engine's default; see
+\code{\link[=classify]{classify()}}.}
 
 \item{thinking_budget}{Integer. Default \code{0L}.}
 

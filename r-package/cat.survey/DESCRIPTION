@@ -1,6 +1,6 @@
 Package: cat.survey
 Title: Survey Response Classification with LLMs
-Version: 0.1.5
+Version: 0.2.0
 Authors@R: person("Chris", "Soria", role = c("aut", "cre"),
                   email = "chrissoria@berkeley.edu")
 Description: R interface to the Python cat-survey package. Classifies, extracts,
@@ -16,7 +16,7 @@ RoxygenNote: 7.3.2
 SystemRequirements: Python (>= 3.9), pip
 Imports:
     reticulate (>= 1.28),
-    cat.stack (>= 0.1.0)
+    cat.stack (>= 0.3.0)
 Suggests:
     testthat (>= 3.0.0),
     knitr,

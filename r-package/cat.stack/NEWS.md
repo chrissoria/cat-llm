@@ -1,3 +1,11 @@
+# cat.stack 0.3.0
+
+* `classify()` and `prompt_tune()` default to `add_other = NULL` (was `"prompt"`),
+  which leaves the default to the Python engine. cat-stack >= 2.9.0 offers the
+  model an "Other" category when the list has no catch-all, and returns its column
+  only with `add_other = TRUE`. `"auto"` is also accepted.
+* `install_cat_stack()` and `SystemRequirements` now require `cat-stack >= 2.9.0`.
+
 # cat.stack 0.2.2
 
 ## Python engine floor raised to cat-stack 2.0.1

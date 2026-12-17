@@ -104,10 +104,10 @@
 #'   rate limiting). Default `0.0`.
 #' @param pdf_dpi Integer. DPI for PDF page rendering. Default `150L`.
 #' @param auto_download Logical. Auto-download Ollama models. Default `FALSE`.
-#' @param add_other Logical or `"prompt"`. Controls auto-addition of an
-#'   "Other" catch-all category. `"prompt"` (default) asks interactively --
-#'   in non-interactive sessions this silently defaults to "no". `TRUE`
-#'   silently adds "Other". `FALSE` never adds it.
+#' @param add_other Whether to add an "Other" category when the list has no
+#'   catch-all. `NULL` (default) uses the Python engine's default: the model is
+#'   offered "Other", but its column is not returned. `TRUE` returns it as the
+#'   last category column, `"prompt"` asks, and `FALSE` never adds it.
 #' @param check_verbosity Logical. Check whether each category has a
 #'   description and examples (1 API call). Default `TRUE`.
 #' @param multi_label Logical. If `TRUE` (default), the prompt allows
@@ -289,7 +289,7 @@ classify <- function(
     row_delay            = 0.0,
     pdf_dpi              = 150L,
     auto_download        = FALSE,
-    add_other            = "prompt",
+    add_other            = NULL,
     check_verbosity      = TRUE,
     multi_label          = TRUE,
     batch_mode           = FALSE,

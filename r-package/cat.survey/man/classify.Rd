@@ -9,7 +9,7 @@ classify(
   categories,
   survey_question = "",
   description = "",
-  add_other = "prompt",
+  add_other = NULL,
   check_verbosity = TRUE,
   api_key = NULL,
   user_model = "gpt-4o",
@@ -69,8 +69,10 @@ infer categories from the data.}
 \item{description}{Character. Additional context for the classification task.
 Default \code{""}.}
 
-\item{add_other}{Logical or \code{"prompt"}. Controls addition of an "Other"
-category. Default \code{"prompt"}.}
+\item{add_other}{Whether to add an "Other" category when the list has no
+catch-all. \code{NULL} (default) uses the Python engine's default: the model is
+offered "Other", but its column is not returned. \code{TRUE} returns it as the
+last category column, \code{"prompt"} asks, and \code{FALSE} never adds it.}
 
 \item{check_verbosity}{Logical. Check category descriptions. Default \code{TRUE}.}
 

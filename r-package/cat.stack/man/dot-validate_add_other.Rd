@@ -7,15 +7,14 @@
 .validate_add_other(add_other)
 }
 \arguments{
-\item{add_other}{\code{FALSE}, \code{TRUE}, or \code{"prompt"}.}
+\item{add_other}{\code{NULL}, \code{"auto"}, \code{TRUE}, \code{FALSE}, or \code{"prompt"}.}
 }
 \value{
 The validated value (unchanged if already valid).
 }
 \description{
-Python's default for \code{add_other} is \code{"prompt"}, which calls \code{input()}.
-In non-interactive sessions, Python's \code{input()} raises \code{EOFError}, which
-the Python code catches and treats as "no". The R default matches Python's
-default (\code{"prompt"}). This helper validates the user's input.
+The default lives in the Python engine: \code{NULL} is passed on as \code{None}, which
+cat-stack >= 2.9.0 reads as "use the default". Older engines read it as
+"never add".
 }
 \keyword{internal}
