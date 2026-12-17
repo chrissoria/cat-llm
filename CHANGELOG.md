@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.6.0] - 2026-12-16
+
+### Changed
+- **The model is offered an "Other" category by default** in `classify()` and the
+  domain `classify_*()` functions when the list has no catch-all (via cat-stack
+  2.9.0). Its column is returned only with `add_other=True`; `False` leaves it out
+  of the prompt. The wrappers no longer set their own default.
+- **Prompts say that none of the categories may apply**, except single-label
+  prompts and `prompt_style="catllm_0.0.97"`.
+- **Results change.** Expect fewer 1s from `classify_survey()` and `classify()`. Pass
+  `prompt_style="catllm_0.0.97"` to `classify_survey()` to reproduce 3.5.0.
+- README, package description and links updated, with sourced accuracy figures
+  and the JOSS citation.
+- Dependency floors raised to the releases of 2026-12-16 (cat-stack 2.9.0,
+  cat-survey 0.5.0, cat-vader 1.14.1, cat-ademic 0.5.0, cat-cog 0.2.2, cat-pol
+  1.5.0, cat-web 0.4.0). The R packages are not part of this release.
+
 ## [3.5.0] - 2026-10-20
 
 ### Changed
