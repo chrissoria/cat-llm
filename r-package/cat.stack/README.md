@@ -86,8 +86,9 @@ results <- classify(
 | `extract()` | Discover and extract categories from data |
 | `explore()` | Get raw category extractions for saturation analysis |
 | `summarize()` | Summarize text, images, or PDFs |
+| `prompt_tune()` | Improve the prompt from your corrections |
 | `install_cat_stack()` | Install the Python backend |
 
 ## License
 
-MIT
+GPL (>= 3)

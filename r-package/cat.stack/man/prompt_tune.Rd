@@ -119,6 +119,7 @@ Use the returned \code{system_prompt} with \code{\link[=classify]{classify()}} v
 }
 \examples{
 \dontrun{
+# Needs a 'Python' backend, an API key, and user input.
 result <- prompt_tune(
   input_data    = df$open_response,
   categories    = c("Positive", "Negative", "Neutral"),

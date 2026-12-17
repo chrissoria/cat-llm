@@ -93,6 +93,7 @@ normalised, deduplicated set of categories found in the input data.
 }
 \examples{
 \dontrun{
+# Needs a 'Python' backend and an API key.
 result <- extract(
   input_data  = df$responses,
   description = "Why did you move to this city?",

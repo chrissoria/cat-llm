@@ -6,7 +6,13 @@
 \usage{
 .check_summarize_schema(result)
 }
+\arguments{
+\item{result}{The converted return value of the Python \code{summarize()} function.}
+}
+\value{
+\code{result}, unchanged.
+}
 \description{
-Schema canary for summarize() output
+Warns when the result does not have the expected shape.
 }
 \keyword{internal}

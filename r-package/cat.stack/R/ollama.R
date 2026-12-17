@@ -48,14 +48,7 @@ ensure_ollama_running <- function(auto_start = TRUE,
                                   host       = "localhost",
                                   port       = 11434L,
                                   verbose    = TRUE) {
-  providers <- tryCatch(
-    reticulate::import("cat_stack._providers"),
-    error = function(e) stop(
-      "Could not load cat_stack Python module. ",
-      "Run cat.stack::install_cat_stack() first. (",
-      conditionMessage(e), ")", call. = FALSE
-    )
-  )
+  providers <- .get_cat_stack_providers()
 
   is_running <- function() {
     isTRUE(providers$check_ollama_running(host = host, port = .as_py_int(port)))
@@ -151,14 +144,7 @@ ensure_ollama_running <- function(auto_start = TRUE,
 #' }
 #' @export
 list_ollama_models <- function(host = "localhost", port = 11434L) {
-  providers <- tryCatch(
-    reticulate::import("cat_stack._providers"),
-    error = function(e) stop(
-      "Could not load cat_stack Python module. ",
-      "Run cat.stack::install_cat_stack() first. (",
-      conditionMessage(e), ")", call. = FALSE
-    )
-  )
+  providers <- .get_cat_stack_providers()
   as.character(reticulate::py_to_r(
     providers$list_ollama_models(host = host, port = .as_py_int(port))
   ))
@@ -182,14 +168,7 @@ list_ollama_models <- function(host = "localhost", port = 11434L) {
 #' }
 #' @export
 check_ollama_model <- function(model, host = "localhost", port = 11434L) {
-  providers <- tryCatch(
-    reticulate::import("cat_stack._providers"),
-    error = function(e) stop(
-      "Could not load cat_stack Python module. ",
-      "Run cat.stack::install_cat_stack() first. (",
-      conditionMessage(e), ")", call. = FALSE
-    )
-  )
+  providers <- .get_cat_stack_providers()
   isTRUE(reticulate::py_to_r(
     providers$check_ollama_model(model = model, host = host, port = .as_py_int(port))
   ))
@@ -219,14 +198,7 @@ pull_ollama_model <- function(model,
                                host         = "localhost",
                                port         = 11434L,
                                auto_confirm = FALSE) {
-  providers <- tryCatch(
-    reticulate::import("cat_stack._providers"),
-    error = function(e) stop(
-      "Could not load cat_stack Python module. ",
-      "Run cat.stack::install_cat_stack() first. (",
-      conditionMessage(e), ")", call. = FALSE
-    )
-  )
+  providers <- .get_cat_stack_providers()
   result <- reticulate::py_to_r(
     providers$pull_ollama_model(
       model        = model,

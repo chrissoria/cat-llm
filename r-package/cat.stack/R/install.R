@@ -19,6 +19,7 @@
 #' @return Invisibly `NULL`.
 #' @examples
 #' \dontrun{
+#' # Installs software.
 #' # Standard install
 #' install_cat_stack()
 #'

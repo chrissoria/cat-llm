@@ -1,0 +1,6 @@
+^_pkgdown\.yml$
+^cran-comments\.md$
+^\.Rbuildignore$
+^.*\.Rproj$
+^\.Rproj\.user$
+^\.DS_Store$

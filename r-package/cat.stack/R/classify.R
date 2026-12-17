@@ -140,7 +140,9 @@
 #'       print a one-time suggestion.
 #'   }
 #'   Auto-enabled when `two_step_classify = TRUE` or any model uses
-#'   the Ollama provider.
+#'   the Ollama provider, if its Python packages are already
+#'   installed. If they are not, it stays off in those cases and a message
+#'   says so; they are installed only with `TRUE`.
 #' @param two_step_classify `TRUE`, `FALSE`, or `NULL`. Split
 #'   classification into two LLM calls — (1) natural-language reasoning,
 #'   (2) JSON formatting. More reliable for weaker models (local
@@ -193,6 +195,7 @@
 #'
 #' @examples
 #' \dontrun{
+#' # Needs a 'Python' backend and an API key.
 #' # Single-model classification
 #' results <- classify(
 #'   input_data  = c("I love this!", "Terrible service.", "It was okay."),
@@ -312,6 +315,9 @@ classify <- function(
 
   api_key   <- .strip_quotes(api_key)
   add_other <- .validate_add_other(add_other)
+  json_formatter <- .resolve_json_formatter(
+    json_formatter, model_source, models, two_step_classify
+  )
 
   # `survey_question` is deprecated at the Python level in favor of the
   # canonical `description` (cat-stack >= 2.0 mirrors one into the other, so

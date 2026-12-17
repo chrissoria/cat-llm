@@ -113,6 +113,15 @@
 .maybe_ensure_ollama <- function(model_source = NULL, models = NULL, auto = TRUE) {
   if (!isTRUE(auto)) return(invisible(NULL))
 
+  if (.uses_ollama(model_source, models)) {
+    ensure_ollama_running(verbose = FALSE)
+  }
+  invisible(NULL)
+}
+
+
+# TRUE if the single model or any ensemble member runs on Ollama.
+.uses_ollama <- function(model_source = NULL, models = NULL) {
   ms <- if (is.null(model_source)) "" else tolower(as.character(model_source))
   single_ollama <- identical(ms, "ollama")
 
@@ -126,10 +135,26 @@
     }, logical(1L)))
   }
 
-  if (single_ollama || ensemble_ollama) {
-    ensure_ollama_running(verbose = FALSE)
-  }
-  invisible(NULL)
+  single_ollama || ensemble_ollama
+}
+
+
+# The Python engine turns its JSON-repair fallback on for Ollama models and for
+# two-step classification, and then installs about 1.5 GB of Python packages
+# without asking. From R, that needs json_formatter = TRUE: when the packages
+# are missing, the automatic setting becomes FALSE, with a message.
+.resolve_json_formatter <- function(json_formatter, model_source = NULL,
+                                    models = NULL, two_step = NULL) {
+  if (!is.null(json_formatter)) return(json_formatter)
+  if (!.uses_ollama(model_source, models) && !isTRUE(two_step)) return(NULL)
+  deps <- c("torch", "transformers", "accelerate")
+  installed <- vapply(deps, reticulate::py_module_available, logical(1L))
+  if (all(installed)) return(NULL)
+  message(
+    "The JSON-repair fallback is off because its Python packages (about 1.5 GB) ",
+    "are not installed. Use json_formatter = TRUE to install and use it."
+  )
+  FALSE
 }
 
 
@@ -179,6 +204,11 @@
 }
 
 #' Schema canary for classify() output
+#'
+#' Warns when the result does not have the expected shape.
+#'
+#' @param result The converted return value of the Python `classify()` function.
+#' @return `result`, unchanged.
 #' @keywords internal
 #' @export
 .check_classify_schema <- function(result) {
@@ -202,6 +232,11 @@
 }
 
 #' Schema canary for extract() output
+#'
+#' Warns when the result does not have the expected shape.
+#'
+#' @param result The converted return value of the Python `extract()` function.
+#' @return `result`, unchanged.
 #' @keywords internal
 #' @export
 .check_extract_schema <- function(result) {
@@ -216,6 +251,11 @@
 }
 
 #' Schema canary for explore() output
+#'
+#' Warns when the result does not have the expected shape.
+#'
+#' @param result The converted return value of the Python `explore()` function.
+#' @return `result`, unchanged.
 #' @keywords internal
 #' @export
 .check_explore_schema <- function(result) {
@@ -230,6 +270,11 @@
 }
 
 #' Schema canary for summarize() output
+#'
+#' Warns when the result does not have the expected shape.
+#'
+#' @param result The converted return value of the Python `summarize()` function.
+#' @return `result`, unchanged.
 #' @keywords internal
 #' @export
 .check_summarize_schema <- function(result) {

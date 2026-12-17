@@ -240,7 +240,9 @@ Non-TTY contexts (CI, batch scripts) decline silently and
 print a one-time suggestion.
 }
 Auto-enabled when \code{two_step_classify = TRUE} or any model uses
-the Ollama provider.}
+the Ollama provider, if its Python packages are already
+installed. If they are not, it stays off in those cases and a message
+says so; they are installed only with \code{TRUE}.}
 
 \item{two_step_classify}{\code{TRUE}, \code{FALSE}, or \code{NULL}. Split
 classification into two LLM calls — (1) natural-language reasoning,
@@ -307,6 +309,7 @@ and multi-model (ensemble) classification.
 }
 \examples{
 \dontrun{
+# Needs a 'Python' backend and an API key.
 # Single-model classification
 results <- classify(
   input_data  = c("I love this!", "Terrible service.", "It was okay."),

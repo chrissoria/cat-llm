@@ -67,3 +67,65 @@ test_that("summarize() batch_retries default matches Python", {
   fm <- formals(summarize)
   expect_equal(eval(fm$batch_retries), 1L)
 })
+
+test_that("every entry point fails clearly when Python is missing", {
+  # No Python is started: reticulate's check is replaced.
+  local_mocked_bindings(
+    py_available = function(initialize = FALSE) FALSE,
+    .package = "reticulate"
+  )
+  old <- cat.stack:::.catstack_env$mod
+  assign("mod", NULL, envir = cat.stack:::.catstack_env)
+  on.exit(assign("mod", old, envir = cat.stack:::.catstack_env))
+  msg <- "Python is not available"
+  expect_error(classify("a", c("x", "y"), api_key = "k"), msg)
+  expect_error(extract("a", api_key = "k"), msg)
+  expect_error(explore("a", api_key = "k"), msg)
+  expect_error(summarize("a", api_key = "k"), msg)
+  expect_error(prompt_tune("a", c("x", "y"), api_key = "k"), msg)
+  expect_error(ensure_ollama_running(auto_start = FALSE), msg)
+  expect_error(list_ollama_models(), msg)
+  expect_error(check_ollama_model("m"), msg)
+  expect_error(pull_ollama_model("m"), msg)
+})
+
+test_that("a missing cat-stack Python package gives the install command", {
+  local_mocked_bindings(
+    py_available = function(initialize = FALSE) TRUE,
+    import = function(...) stop("No module named cat_stack"),
+    .package = "reticulate"
+  )
+  expect_error(list_ollama_models(), "install_cat_stack\\(\\)")
+})
+
+test_that("schema canaries return their input and warn on a wrong shape", {
+  ok <- data.frame(input_data = "a", category_1 = 1L)
+  expect_identical(cat.stack::.check_classify_schema(ok), ok)
+  expect_warning(cat.stack::.check_classify_schema(data.frame(a = 1)), "category_N")
+  expect_warning(cat.stack::.check_extract_schema(list(a = 1)), "top_categories")
+  expect_warning(cat.stack::.check_explore_schema(1), "character vector")
+  expect_warning(cat.stack::.check_summarize_schema(1), "data.frame")
+})
+
+test_that("the JSON-repair packages are never installed without opting in", {
+  f <- cat.stack:::.resolve_json_formatter
+  local_mocked_bindings(
+    py_module_available = function(module) FALSE, .package = "reticulate"
+  )
+  expect_message(r <- f(NULL, "ollama"), "json_formatter = TRUE")
+  expect_false(r)
+  expect_message(r <- f(NULL, "auto", list(c("m", "ollama", ""))), "not installed")
+  expect_false(r)
+  expect_message(r <- f(NULL, "auto", NULL, TRUE), "not installed")
+  expect_false(r)
+  expect_null(f(NULL, "openai"))
+  expect_true(f(TRUE, "ollama"))
+  expect_false(f(FALSE, "ollama"))
+})
+
+test_that("the fallback stays automatic when its packages are installed", {
+  local_mocked_bindings(
+    py_module_available = function(module) TRUE, .package = "reticulate"
+  )
+  expect_null(cat.stack:::.resolve_json_formatter(NULL, "ollama"))
+})

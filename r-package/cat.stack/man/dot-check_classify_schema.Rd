@@ -6,7 +6,13 @@
 \usage{
 .check_classify_schema(result)
 }
+\arguments{
+\item{result}{The converted return value of the Python \code{classify()} function.}
+}
+\value{
+\code{result}, unchanged.
+}
 \description{
-Schema canary for classify() output
+Warns when the result does not have the expected shape.
 }
 \keyword{internal}

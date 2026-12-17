@@ -6,7 +6,13 @@
 \usage{
 .check_extract_schema(result)
 }
+\arguments{
+\item{result}{The converted return value of the Python \code{extract()} function.}
+}
+\value{
+\code{result}, unchanged.
+}
 \description{
-Schema canary for extract() output
+Warns when the result does not have the expected shape.
 }
 \keyword{internal}

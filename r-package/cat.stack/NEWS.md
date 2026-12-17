@@ -1,3 +1,13 @@
+# cat.stack 0.3.1
+
+* First version prepared for CRAN. New title, description and citation, and
+  documented return values for every exported function.
+* `classify()` no longer installs the JSON-repair packages (about 1.5 GB) by itself
+  with Ollama models or two-step classification. If they are missing, the
+  fallback is off; `json_formatter = TRUE` installs and uses them.
+* The Ollama helpers now say clearly when Python or the `cat-stack` Python package
+  is missing, like the other functions.
+
 # cat.stack 0.3.0
 
 * `classify()` and `prompt_tune()` default to `add_other = NULL` (was `"prompt"`),

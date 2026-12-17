@@ -76,6 +76,7 @@
 #'
 #' @examples
 #' \dontrun{
+#' # Needs a 'Python' backend and an API key.
 #' # Single-model summarization
 #' results <- summarize(
 #'   input_data   = c("A long article about climate change...",

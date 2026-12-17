@@ -40,6 +40,7 @@
 #'
 #' @examples
 #' \dontrun{
+#' # Needs a 'Python' backend and an API key.
 #' raw_cats <- explore(
 #'   input_data  = df$responses,
 #'   description = "Why did you move?",

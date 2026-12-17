@@ -40,6 +40,7 @@ column only when asked. Older versions read it as "never add".
 }
 \examples{
 \dontrun{
+# Installs software.
 # Standard install
 install_cat_stack()
 
