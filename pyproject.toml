@@ -5,11 +5,11 @@ build-backend = "hatchling.build"
 [project]
 name = "cat-llm"
 dynamic = ["version"]
-description = "The CatLLM ecosystem — LLM-powered classification for text, images, and PDFs across domains."
+description = "Classify open-ended survey responses and other text, images, and PDFs with LLMs (GPT, Claude, Gemini, or local models through Ollama)."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "GPL-3.0-or-later"
-keywords = ["llm", "classification", "text analysis", "survey", "survey research", "social media", "academic", "cognitive assessment", "content analysis", "qualitative coding", "open-ended survey", "nlp", "openai", "anthropic", "gemini", "ollama"]
+keywords = ["llm", "classification", "text analysis", "survey", "survey research", "social media", "academic", "cognitive assessment", "content analysis", "qualitative coding", "open-ended survey", "open-ended responses", "text classification", "nlp", "openai", "anthropic", "gemini", "ollama"]
 authors = [
   { name = "Chris Soria", email = "chrissoria@berkeley.edu" },
 ]
@@ -52,6 +52,8 @@ codex = ["cat-claws[codex]>=0.3.1"]
 [project.urls]
 Homepage = "https://catllm.com"
 Documentation = "https://github.com/chrissoria/cat-llm#readme"
+Guides = "https://catllm.com/guides/"
+Paper = "https://doi.org/10.21105/joss.09678"
 Issues = "https://github.com/chrissoria/cat-llm/issues"
 Source = "https://github.com/chrissoria/cat-llm"
 

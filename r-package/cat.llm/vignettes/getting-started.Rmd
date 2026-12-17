@@ -21,7 +21,7 @@ knitr::opts_chunk$set(
 
 **CatLLM** is an ecosystem of R packages that use large language models (LLMs) to categorize open-ended text — survey responses, social media posts, academic papers, policy documents, web content — at scale. It's designed for researchers who want quantitative analysis of free-text data without manual coding or hiring research assistants.
 
-CatLLM achieves **98% accuracy compared to human consensus** on classification tasks using leading models such as GPT-5, Gemini 2.5 Pro, and Qwen 3. Validated against expert human coders across 21 LLMs and 4 surveys; see the [SocArXiv preprint](https://osf.io/preprints/socarxiv/gjvcf_v1) for methodology.
+In a study of 21 LLMs on four survey questions, single models given detailed category definitions and an "Other" option averaged 90% to 92% agreement with a human consensus by model tier, and unanimous ensembles reached 94% to 95%. See the [SocArXiv preprint](https://osf.io/preprints/socarxiv/gjvcf_v1) for methodology.
 
 The R packages are thin [reticulate](https://rstudio.github.io/reticulate/) wrappers around the underlying Python implementation. **Every parameter, default, and behavior is identical to the Python version** — only the calling syntax differs. For deep conceptual content, advanced configuration, or the full 50-parameter `classify()` reference, the Python [cat-llm README](https://github.com/chrissoria/cat-llm#readme) is the canonical source.
 

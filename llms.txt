@@ -43,13 +43,14 @@ Research use: prefer each provider's API (with a key) over subscription access (
 - Five core verbs, consistent across every domain package: `classify()`, `extract()`, `explore()`, `summarize()`, `prompt_tune()`.
 - Domain packages, each importable standalone: `cat-stack` (general-purpose base), `cat-survey`, `cat-vader` (social media), `cat-ademic` (academic papers), `cat-pol` (political text), `cat-cog` (cognitive assessment), `cat-web`. `cat-llm` is the meta-package that installs all of them.
 - Providers: OpenAI, Anthropic, Google, Mistral, Perplexity, xAI, HuggingFace, and local open-weight models via Ollama.
-- Validated against human coders: ~97% agreement on straightforward classification items, 88–91% on complex interpretive ones; unanimous-vote multi-model ensembles improve precision further on subjectively ambiguous categories.
+- Compared with human coders: in a [study of 21 LLMs on four survey questions](https://osf.io/preprints/socarxiv/gjvcf_v1), single models with detailed category definitions and an "Other" option averaged 90–92% agreement with a human consensus by model tier; unanimous-vote ensembles reached 94–95%. The main error was assigning categories that did not apply.
 - Output is tabular (indicator variables per category) and ready for `tabulate`/`regress`/`groupby`, not free-text — built for building analysis-ready datasets, not one-off queries.
 
 ## Docs
 
 - [README](https://github.com/chrissoria/cat-llm/blob/main/README.md): full API reference, quick start, best practices for writing categories, supported models
-- [catllm.com](https://catllm.com): project landing page
+- [catllm.com](https://catllm.com): project website
+- [Guides](https://catllm.com/guides/): classifying survey responses in Python and R, accuracy, local models, finding categories
 - [PyPI](https://pypi.org/project/cat-llm/)
 - [GitHub](https://github.com/chrissoria/cat-llm)
 

@@ -12,7 +12,7 @@ authors:
     orcid: "https://orcid.org/0009-0007-3558-5896"
 license: GPL-3.0-or-later
 repository-code: "https://github.com/chrissoria/cat-llm"
-url: "https://github.com/chrissoria/cat-llm"
+url: "https://catllm.com"
 keywords:
   - large language models
   - text classification
@@ -34,3 +34,16 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.15532316
     description: "The concept DOI for all versions of CatLLM."
+preferred-citation:
+  type: article
+  title: "CatLLM: A Python package for Generating, Assigning, and Scoring Open-Ended Survey Data and Images"
+  authors:
+    - family-names: Soria
+      given-names: Chris
+      orcid: "https://orcid.org/0009-0007-3558-5896"
+  journal: "Journal of Open Source Software"
+  year: 2026
+  volume: 11
+  issue: 121
+  start: 9678
+  doi: 10.21105/joss.09678

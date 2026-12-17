@@ -5,7 +5,9 @@
 
 # cat-llm
 
-CatLLM: A Reproducible LLM Pipeline for Classifying Open-Ended Text Across Domains
+CatLLM is a family of Python and R packages, with a Stata interface, that use large language models (LLMs) to classify open-ended text such as survey responses. You supply the categories, or have the model suggest them, and get back a data frame with one 0/1 column per category. It works with GPT, Claude, Gemini, and other hosted models, and with local models through Ollama.
+
+**Website:** [catllm.com](https://catllm.com) · **Guides:** [Python](https://catllm.com/guides/classify-open-ended-survey-responses-python.html) · [R](https://catllm.com/guides/classify-open-ended-survey-responses-r.html) · [Accuracy compared with human coders](https://catllm.com/guides/llm-accuracy-survey-coding.html) · [Local models](https://catllm.com/guides/local-llm-text-classification-ollama.html) · [Finding categories](https://catllm.com/guides/find-categories-in-open-ended-responses.html)
 
 [![PyPI - Version](https://img.shields.io/pypi/v/cat-llm.svg)](https://pypi.org/project/cat-llm)
 [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/cat-llm.svg)](https://pypi.org/project/cat-llm)
@@ -26,7 +28,7 @@ CatLLM is an ecosystem of Python packages that use LLMs to automate the categori
 - **Summarization**: Generate concise summaries of text or PDF documents (paragraph, bullets, one-liner, structured, or full report)
 - **Prompt Optimization**: Automatically tune classification prompts using user feedback for higher accuracy
 
-With leading models like GPT-5, Gemini, and Qwen 3, CatLLM achieves **98% accuracy compared to human consensus** on classification tasks.
+In a [study of 21 LLMs on four survey questions](https://osf.io/preprints/socarxiv/gjvcf_v1), single models given detailed category definitions and an "Other" option averaged 90% to 92% agreement with a human consensus by model tier, and unanimous ensembles reached 94% to 95%. The main error was assigning categories that did not apply, so check a hand-coded sample of your own data.
 
 **Try the web app:** [https://huggingface.co/spaces/CatLLM/survey-classifier](https://huggingface.co/spaces/CatLLM/survey-classifier)
 
@@ -1059,7 +1061,9 @@ This package implements methodology from research on LLM performance in social s
 
 If you use this package for research, please cite:
 
-Soria, C. (2025). CatLLM (0.1.0). Zenodo. https://doi.org/10.5281/zenodo.15532317
+Soria, C. (2026). CatLLM: A Python package for Generating, Assigning, and Scoring Open-Ended Survey Data and Images. *Journal of Open Source Software*, 11(121), 9678. https://doi.org/10.21105/joss.09678
+
+To cite a specific software version, use its [Zenodo record](https://doi.org/10.5281/zenodo.15532316).
 
 ## Testing
 
